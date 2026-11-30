@@ -26,3 +26,10 @@ symmetrically at the boundaries rather than padding with zeros, so the first and
 are not dragged toward 0. A window size of 1 is the identity, an even window is rounded up to
 the next odd size (a median needs a unique middle element), and a window larger than the
 signal simply uses the whole signal at every position.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
